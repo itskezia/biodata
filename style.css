@@ -1,0 +1,183 @@
+:root {
+    --bg-black: #0b0b0d;           
+    --card-dark: #16161a;          
+    --primary-violet: #8a2be2;     
+    --primary-pink: #ff006e;
+    --text-white: #e0e0e0;
+    --text-dim: #a0a0a0;
+    --nav-height: 80px;
+}
+
+/* --- BASE --- */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--bg-black);
+    color: var(--text-white);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* --- BACKGROUND SHAPES --- */
+.bg-shape-1, .bg-shape-2 {
+    position: fixed; z-index: -1; border-radius: 50%; filter: blur(120px); opacity: 0.3;
+}
+.bg-shape-1 { top: -5%; right: -5%; width: 450px; height: 450px; background: var(--primary-pink); }
+.bg-shape-2 { bottom: -10%; left: -5%; width: 550px; height: 550px; background: var(--primary-violet); }
+
+/* --- NAVIGATION --- */
+nav {
+    position: fixed; top: 0; width: 100%; height: var(--nav-height);
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 0 10%; background: rgba(11, 11, 13, 0.9); 
+    backdrop-filter: blur(15px); z-index: 1000;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+.logo { font-weight: 800; font-size: 1.8rem; letter-spacing: 1px; }
+.logo span { color: var(--primary-pink); }
+.nav-links { display: flex; list-style: none; gap: 30px; }
+.nav-links a { text-decoration: none; color: var(--text-dim); font-weight: 600; transition: 0.3s; }
+.nav-links a:hover { color: var(--primary-violet); }
+
+/* --- SECTIONS --- */
+section { 
+    padding: 100px 10%; 
+    min-height: 60vh; 
+    scroll-margin-top: 60px; 
+}
+
+.hero { 
+    display: flex; align-items: center; justify-content: space-between; 
+    gap: 50px; padding-top: 150px; min-height: 90vh; 
+}
+
+/* --- HERO TEXT (BIG & BOLD) --- */
+.hero-content h1 { 
+    font-size: clamp(1.4rem, 5vw, 4.4rem); /* responsive font */
+    line-height: 1.1; 
+    margin: 16px 0; 
+    color: #fff; 
+    white-space: nowrap; /* keep name on one line */
+}
+.name-pink { 
+    display: inline; /* ensure gradient span stays on same line */
+    background: linear-gradient(to right, var(--primary-pink), var(--primary-violet));
+    background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    font-weight: 800;
+}
+.welcome-tag { color: var(--primary-violet); font-weight: 600; letter-spacing: 2px; font-size: 1.2rem; }
+.hero-quote { 
+    font-size: 1.3rem; color: var(--text-dim); margin-bottom: 30px; 
+    border-left: 5px solid var(--primary-violet); padding-left: 20px; 
+}
+
+/* --- PROFILE PHOTO --- */
+.blob-wrapper {
+    width: 380px; height: 380px;
+    background: linear-gradient(45deg, var(--primary-violet), var(--primary-pink));
+    border-radius: 50%; padding: 8px; 
+    box-shadow: 0 0 50px rgba(138, 43, 226, 0.2);
+    overflow: hidden;
+}
+.blob-wrapper img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; border: 5px solid var(--bg-black); }
+
+/* --- CARDS TEXT ADJUSTMENTS --- */
+.section-header { font-size: 3.5rem; text-align: center; margin-bottom: 40px; font-weight: 700; }
+.section-header span { color: var(--primary-violet); }
+
+.card {
+    background: var(--card-dark); padding: 50px; border-radius: 30px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.5); max-width: 900px; margin: 0 auto;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+.card p { font-size: 1.3rem; line-height: 1.8; }
+
+.edu-university { font-size: 2rem; color: var(--primary-violet); margin-bottom: 10px; }
+.edu-details p { font-size: 1.2rem; margin-bottom: 5px; }
+
+/* --- HOBBIES GRID --- */
+.skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+.skill-box {
+    background: var(--card-dark); padding: 40px; border-radius: 24px; 
+    border-bottom: 6px solid var(--primary-violet); transition: 0.4s;
+}
+.skill-box h4 { font-size: 1.6rem; margin-bottom: 15px; display: flex; align-items: center; gap: 10px; }
+.skill-box p { font-size: 1.1rem; color: var(--text-dim); }
+
+.verse-text { font-size: 1.5rem !important; font-style: italic; text-align: center; }
+.verse-ref { font-size: 1.3rem !important; text-align: center; margin-top: 20px; color: var(--primary-pink); font-weight: 700; }
+
+/* --- FOOTER --- */
+footer { text-align: center; padding: 60px 10%; background: #08080a; border-top: 1px solid rgba(255, 255, 255, 0.05); }
+.social-icons a { font-size: 1.8rem; margin: 0 20px; color: var(--text-dim); transition: 0.3s; }
+.social-icons a:hover { color: var(--primary-pink); transform: scale(1.2); }
+
+/* --- RESPONSIVE MOBILE --- */
+@media (max-width: 768px) {
+    /* Navigation adjustments */
+    nav { padding: 0 5%; }
+    .nav-links { display: none; }
+    
+    /* Hero section - mobile optimized */
+    .hero { 
+        flex-direction: column-reverse; 
+        text-align: center; 
+        padding: 120px 5% 60px;
+        gap: 30px;
+    }
+    
+    /* Profile photo - iPhone optimized */
+    .blob-wrapper { 
+        width: 250px; 
+        height: 250px; 
+        margin: 0 auto;
+    }
+    
+    /* Hero text - iPhone optimized */
+    .hero-content h1 { 
+        font-size: 2rem;
+        white-space: normal; /* allow wrapping on small screens */
+    }
+    .welcome-tag { font-size: 1rem; }
+    .hero-quote { 
+        font-size: 1.1rem; 
+        border-left: 3px solid var(--primary-violet);
+        padding-left: 15px;
+    }
+    
+    /* Sections padding */
+    section { padding: 60px 5%; }
+    
+    /* Section headers */
+    .section-header { font-size: 2rem; margin-bottom: 30px; }
+    
+    /* Cards */
+    .card { padding: 30px 20px; border-radius: 20px; }
+    .card p { font-size: 1.1rem; }
+    
+    /* Skills grid - single column on mobile */
+    .skills-grid { 
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    .skill-box { padding: 25px; }
+    .skill-box h4 { font-size: 1.3rem; }
+    
+    /* Verse adjustments */
+    .verse-text { font-size: 1.2rem !important; }
+    .verse-ref { font-size: 1.1rem !important; }
+    
+    /* Footer */
+    footer { padding: 40px 5%; }
+    .social-icons a { font-size: 1.5rem; margin: 0 15px; }
+}
+
+/* Extra small devices (iPhone SE, etc.) */
+@media (max-width: 375px) {
+    .hero-content h1 { font-size: 1.8rem; }
+    .blob-wrapper { width: 200px; height: 200px; }
+    .section-header { font-size: 1.8rem; }
+    .card p { font-size: 1rem; }
+}
